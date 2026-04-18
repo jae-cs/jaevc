@@ -1,14 +1,62 @@
-d<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <title>Daily World Quotes</title>
+  <meta
+    name="description"
+    content="Discover one curated quote each day from influential voices across history and around the world."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link href="/style.css" rel="stylesheet" />
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+  <main class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">Daily Inspiration Archive</p>
+      <h1>One quote a day from history’s most memorable voices.</h1>
+      <p class="intro">
+        Each day reveals a different quote from thinkers, artists, activists, scientists, and leaders from around the world.
+      </p>
+    </section>
+
+    <section class="quote-layout">
+      <article class="quote-card">
+        <div class="quote-meta">
+          <p class="date-label" id="dateLabel"></p>
+          <span class="divider"></span>
+          <p class="quote-tag" id="quoteTag"></p>
+        </div>
+
+        <blockquote class="quote-text" id="quoteText"></blockquote>
+
+        <div class="speaker-block">
+          <p class="speaker-name" id="speakerName"></p>
+          <p class="speaker-detail" id="speakerDetail"></p>
+        </div>
+
+        <div class="controls">
+          <button id="refreshQuote" type="button">Show Another Quote</button>
+          <p class="hint">The featured quote changes automatically every day.</p>
+        </div>
+      </article>
+
+      <aside class="visual-card" id="visualCard">
+        <img id="quoteImage" alt="" />
+        <div class="visual-overlay">
+          <p class="visual-title" id="visualTitle"></p>
+          <p class="visual-caption" id="visualCaption"></p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script defer src="/main.js"></script>
 </body>
 </html>
