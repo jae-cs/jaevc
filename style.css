@@ -8,6 +8,36 @@
   --line: rgba(30, 36, 48, 0.12);
   --gold: #a36f2d;
   --shadow: 0 24px 60px rgba(58, 45, 28, 0.16);
+  --body-bg:
+    radial-gradient(circle at top left, rgba(247, 213, 154, 0.65), transparent 28%),
+    radial-gradient(circle at right 20%, rgba(117, 145, 199, 0.2), transparent 24%),
+    linear-gradient(135deg, #f8f4ea 0%, #efe0c7 52%, #e7d3b4 100%);
+  --grid-line: rgba(255, 255, 255, 0.12);
+  --button-text: #fffdf9;
+  --button-bg: linear-gradient(135deg, #171f2d 0%, #374055 100%);
+  --button-shadow: 0 14px 30px rgba(24, 30, 42, 0.18);
+  --visual-fallback: #d8cfbe;
+}
+
+body[data-theme="dark"] {
+  --bg: #0e1420;
+  --bg-accent: #17304c;
+  --paper: rgba(14, 21, 33, 0.82);
+  --paper-strong: #131d2d;
+  --ink: #f1eadc;
+  --muted: #b1b8c6;
+  --line: rgba(237, 227, 208, 0.12);
+  --gold: #edb35f;
+  --shadow: 0 28px 70px rgba(2, 6, 14, 0.45);
+  --body-bg:
+    radial-gradient(circle at top left, rgba(237, 179, 95, 0.16), transparent 26%),
+    radial-gradient(circle at right 18%, rgba(65, 102, 158, 0.24), transparent 26%),
+    linear-gradient(135deg, #08111b 0%, #101b2a 48%, #172438 100%);
+  --grid-line: rgba(255, 255, 255, 0.06);
+  --button-text: #101725;
+  --button-bg: linear-gradient(135deg, #f0d7a2 0%, #edb35f 100%);
+  --button-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  --visual-fallback: #182536;
 }
 
 * {
@@ -19,10 +49,8 @@ body {
   min-height: 100vh;
   font-family: "Manrope", sans-serif;
   color: var(--ink);
-  background:
-    radial-gradient(circle at top left, rgba(247, 213, 154, 0.65), transparent 28%),
-    radial-gradient(circle at right 20%, rgba(117, 145, 199, 0.2), transparent 24%),
-    linear-gradient(135deg, #f8f4ea 0%, #efe0c7 52%, #e7d3b4 100%);
+  background: var(--body-bg);
+  transition: background 220ms ease, color 220ms ease;
 }
 
 body::before {
@@ -31,8 +59,8 @@ body::before {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 75%);
 }
@@ -48,13 +76,34 @@ body::before {
   margin-bottom: 34px;
 }
 
+.hero-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
 .eyebrow {
-  margin: 0 0 14px;
+  margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-size: 0.76rem;
   font-weight: 800;
   color: var(--gold);
+}
+
+.theme-toggle {
+  padding: 12px 16px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.26);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+}
+
+body[data-theme="dark"] .theme-toggle {
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .hero h1 {
@@ -90,6 +139,7 @@ body::before {
   box-shadow: var(--shadow);
   background: var(--paper);
   backdrop-filter: blur(10px);
+  transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .quote-card {
@@ -128,7 +178,7 @@ body::before {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: rgba(30, 36, 48, 0.24);
+  background: color-mix(in srgb, var(--ink) 26%, transparent);
 }
 
 .quote-text {
@@ -172,11 +222,11 @@ button {
   padding: 14px 20px;
   font: inherit;
   font-weight: 800;
-  color: #fffdf9;
-  background: linear-gradient(135deg, #171f2d 0%, #374055 100%);
+  color: var(--button-text);
+  background: var(--button-bg);
   cursor: pointer;
   transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
-  box-shadow: 0 14px 30px rgba(24, 30, 42, 0.18);
+  box-shadow: var(--button-shadow);
 }
 
 button:hover {
@@ -194,7 +244,7 @@ button:active {
 
 .visual-card {
   min-height: 500px;
-  background: #d8cfbe;
+  background: var(--visual-fallback);
 }
 
 .visual-card img {
@@ -243,6 +293,11 @@ button:active {
   .page-shell {
     width: min(100% - 20px, 1160px);
     padding: 32px 0 36px;
+  }
+
+  .hero-topbar {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .quote-card {

@@ -149,6 +149,24 @@ const visualCard = document.getElementById("visualCard");
 const visualTitle = document.getElementById("visualTitle");
 const visualCaption = document.getElementById("visualCaption");
 const refreshButton = document.getElementById("refreshQuote");
+const themeToggle = document.getElementById("themeToggle");
+const themeToggleLabel = themeToggle.querySelector(".theme-toggle__label");
+const storageKey = "daily-world-quotes-theme";
+
+function getPreferredTheme() {
+  const savedTheme = window.localStorage.getItem(storageKey);
+  if (savedTheme === "light" || savedTheme === "dark") {
+    return savedTheme;
+  }
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyTheme(theme) {
+  document.body.dataset.theme = theme;
+  themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+  themeToggleLabel.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+}
 
 function getDayIndex(date = new Date()) {
   const utcDay = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
@@ -185,10 +203,18 @@ function renderQuote(index) {
   }
 }
 
+applyTheme(getPreferredTheme());
+
 const dailyIndex = getDayIndex();
 renderQuote(dailyIndex);
 
 refreshButton.addEventListener("click", () => {
   const randomIndex = Math.floor(Math.random() * quotes.length);
   renderQuote(randomIndex);
+});
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
+  window.localStorage.setItem(storageKey, nextTheme);
+  applyTheme(nextTheme);
 });
